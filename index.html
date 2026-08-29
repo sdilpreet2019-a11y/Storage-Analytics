@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storage Advisor</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #080b14;
+      color: white;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #6c63ff;
+    }
+
+    .privacy {
+      background: #111827;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #8ef0b0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #111827, #17122b);
+      border: 1px solid #252b3d;
+      border-radius: 24px;
+      padding: 35px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #9ca3af;
+      margin-bottom: 25px;
+    }
+
+    .storage-ring {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      margin: 20px auto;
+      background: conic-gradient(#6c63ff 0 83%, #252b3d 83% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .storage-inner {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: #0d111c;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .storage-inner strong {
+      font-size: 35px;
+    }
+
+    .storage-inner small {
+      color: #9ca3af;
+    }
+
+    button {
+      border: none;
+      background: #2563eb;
+      color: white;
+      padding: 14px 35px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3b82f6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: #111827;
+      border: 1px solid #252b3d;
+      border-radius: 20px;
+      padding: 25px;
+    }
+
+    .card h2 {
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .item {
+      margin: 18px 0;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 9px;
+      background: #252b3d;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: #6c63ff;
+      border-radius: 10px;
+    }
+
+    .ai {
+      border: 1px solid #4639a8;
+      background: linear-gradient(135deg, #15122a, #111827);
+    }
+
+    .ai-message {
+      color: #d1d5db;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      color: #8ef0b0;
+      font-weight: bold;
+    }
+
+    .warning {
+      color: #fbbf24;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 15px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logo">Storage<span>Advisor ✦</span></div>
+    <div class="privacy">🔒 Your data stays private</div>
+  </div>
+
+  <div class="hero">
+
+    <h1>Understand Your Storage</h1>
+
+    <p>
+      Don't just know that your storage is full.<br>
+      Know exactly <b>why</b>.
+    </p>
+
+    <div class="storage-ring">
+      <div class="storage-inner">
+        <strong>83%</strong>
+        <small>Used</small>
+      </div>
+    </div>
+
+    <p>
+      <b>212 GB</b> used of <b>256 GB</b>
+    </p>
+
+    <button onclick="scanStorage()">
+      🔍 Scan My Storage
+    </button>
+
+  </div>
+
+  <div id="results" class="hidden">
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h2>📊 Where is your storage going?</h2>
+
+        <div class="item">
+          <div class="item-top">
+            <span>📸 Photos & Videos</span>
+            <b>84.7 GB</b>
+          </div>
+          <div class="bar">
+            <div class="fill" style="width:90%"></div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span>📱 Apps</span>
+            <b>43.1 GB</b>
+          </div>
+          <div class="bar">
+            <div class="fill" style="width:55%"></div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span>💬 Media</span>
+            <b>32.6 GB</b>
+          </div>
+          <div class="bar">
+            <div class="fill" style="width:42%"></div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span>📁 Documents</span>
+            <b>18.7 GB</b>
+          </div>
+          <div class="bar">
+            <div class="fill" style="width:25%"></div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="card ai">
+
+        <h2>🤖 AI Storage Advisor</h2>
+
+        <div class="ai-message">
+
+          <p>
+            I've analyzed your storage.
+          </p>
+
+          <br>
+
+          <p>
+            ⚠️ Your storage is getting
+            <span class="warning">close to full.</span>
+          </p>
+
+          <br>
+
+          <p>
+            The biggest contributor is
+            <b>Photos & Videos</b>.
+          </p>
+
+          <br>
+
+          <p>
+            I found approximately
+            <span class="highlight">21.5 GB</span>
+            that you could review.
+          </p>
+
+          <br>
+
+          <p>
+            💡 My recommendation:
+            Start with large videos and duplicate photos.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="card">
+
+        <h2>🧹 Potential Cleanup</h2>
+
+        <div class="item">
+          <div class="item-top">
+            <span>🎥 Large Videos</span>
+            <b>9.8 GB</b>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span>📸 Duplicate Photos</span>
+            <b>6.4 GB</b>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span>📱 Screenshots</span>
+            <b>3.1 GB</b>
+          </div>
+        </div>
+
+        <button>
+          Review Cleanup
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <h2>📈 Storage Trend</h2>
+
+        <p style="color:#9ca3af;">
+          Your storage has increased approximately
+        </p>
+
+        <br>
+
+        <h1>18 GB / month</h1>
+
+        <br>
+
+        <p class="warning">
+          ⚠️ At this rate, storage may become full soon.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+function scanStorage() {
+
+  const results = document.getElementById("results");
+
+  results.classList.remove("hidden");
+
+  window.scrollTo({
+    top: results.offsetTop,
+    behavior: "smooth"
+  });
+
+}
+
+</script>
+
+</body>
+</html>
